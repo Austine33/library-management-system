@@ -1,0 +1,57 @@
+import { useState, useEffect } from 'react';
+import { useParams, Link } from 'react-router-dom';
+
+const API = import.meta.env.VITE_API_URL;
+
+export default function BookDetail() {
+  const { id } = useParams();
+  const [book, setBook] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function load() {
+      setLoading(true);
+      setError(null);
+      try {
+        const res = await fetch(`${API}/books/${id}`);
+        if (res.status === 404) throw new Error('Book not found');
+        if (!res.ok) throw new Error(`Request failed (${res.status})`);
+        const json = await res.json();
+        if (!cancelled) setBook(json);
+      } catch (err) {
+        if (!cancelled) setError(err.message);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
+
+  return (
+    <main className="container">
+      <Link to="/">← Back to catalog</Link>
+
+      {loading && <p className="status">Loading...</p>}
+      {error && <p className="status error">{error}</p>}
+
+      {book && (
+        <article className="book-detail">
+          <h1>{book.title}</h1>
+          <p className="author">by {book.author}</p>
+          <ul>
+            <li><strong>ISBN:</strong> {book.isbn}</li>
+            <li><strong>Genre:</strong> {book.genre?.name ?? 'Uncategorized'}</li>
+            <li><strong>Total copies:</strong> {book.totalCopies}</li>
+          </ul>
+        </article>
+      )}
+    </main>
+  );
+}
