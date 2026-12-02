@@ -1,3 +1,5 @@
+import { BorrowRequestsModule } from './borrow-requests/borrow-requests.module.js';
+import { BookingsModule } from './bookings/bookings.module.js';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { PrismaModule } from './prisma.module.js';
@@ -12,6 +14,8 @@ import { BooksModule } from './books/books.module.js';
     AuthModule,
     GenresModule,
     BooksModule,
+    BorrowRequestsModule,
+    BookingsModule
   ],
 })
 export class AppModule {}
