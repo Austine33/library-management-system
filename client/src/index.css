@@ -76,3 +76,24 @@ select {
   border-radius: 12px;
   margin-top: 16px;
 }
+.navbar {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px; padding: 12px 24px;
+  background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+.navbar .brand { font-weight: bold; font-size: 1.2rem; text-decoration: none; color: #2b4acb; }
+.nav-links { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.nav-links a { text-decoration: none; color: #222; }
+
+.container.narrow { max-width: 480px; }
+
+.form { display: flex; flex-direction: column; gap: 8px; background: #fff; padding: 20px; border-radius: 12px; }
+.form input, .form select { padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
+
+button { padding: 8px 14px; border: none; border-radius: 8px; background: #2b4acb; color: #fff; font-size: 0.95rem; cursor: pointer; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.status.success { color: #1e8449; }
+
+.list { list-style: none; padding: 0; }
+.list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff; padding: 12px 16px; border-radius: 8px; margin-bottom: 8px; }

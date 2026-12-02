@@ -1,3 +1,5 @@
+import { useReadingList } from '../context/ReadingListContext';
+
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 
@@ -5,6 +7,7 @@ const API = import.meta.env.VITE_API_URL;
 
 export default function BookDetail() {
   const { id } = useParams();
+  const { readingList, dispatch } = useReadingList();
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -50,6 +53,22 @@ export default function BookDetail() {
             <li><strong>Genre:</strong> {book.genre?.name ?? 'Uncategorized'}</li>
             <li><strong>Total copies:</strong> {book.totalCopies}</li>
           </ul>
+          {readingList.some((b) => b.id === book.id) ? (
+  <button onClick={() => dispatch({ type: 'REMOVE_BOOK', payload: book.id })}>
+    Remove from reading list
+  </button>
+) : (
+  <button
+    onClick={() =>
+      dispatch({
+        type: 'ADD_BOOK',
+        payload: { id: book.id, title: book.title, author: book.author },
+      })
+    }
+  >
+    Add to reading list
+  </button>
+)}
         </article>
       )}
     </main>
